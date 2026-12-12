@@ -1,0 +1,23 @@
+{
+  "foods": [
+    {
+      "id": 4,
+      "name": "Test Apples"
+    },
+    {
+      "id": 1,
+      "name": "Test Jam",
+      "storage": {
+        "fridge": {
+          "opened": {
+            "max": 5
+          }
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Test Soup"
+    }
+  ]
+}

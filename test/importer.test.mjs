@@ -13,10 +13,30 @@ const fixture = (product) => ({ sheets: [
 ] });
 
 describe('FoodKeeper import', () => {
+  it('keeps the current source date separate from the import and counts coverage', () => {
+    const input = fixture({ Pantry_Metric: 'Hours', Pantry_Max: 2 });
+    input.sheets.push({ name: 'Version', data: [
+      { Current_Version: 'No', Data_Version_Number: 1 },
+      [{ Current_Version: 'YES' }, { Data_Version_Number: 2 }, { Modified_Date: '09-06-2018' }],
+    ] });
+    expect(normalize(input, metadata).dataset).toMatchObject({
+      source_version: '2', source_modified_at: '09-06-2018', imported_at: metadata.retrieved,
+      license_url: null, last_reviewed_at: null,
+      coverage: { hourly_windows: 1, foods_without_cooking_data: 1, foods_with_min_temperature: 0, windows_by_condition: { unopened: 1, cooked: 0 } },
+    });
+    expect(data.dataset.source_modified_at).toBeNull();
+  });
+  it('blocks fixture content even if its source label changes', async () => {
+    const { checkRelease } = await import('../scripts/check-release.mjs');
+    for (const source of ['fixture', 'USDA FSIS FoodKeeper']) {
+      const fake = { ...data, dataset: { ...data.dataset, source } };
+      expect(() => checkRelease(JSON.stringify(sample), fake, {}, '1.4.0')).toThrow('Deployment blocked');
+    }
+  });
   it('merges official single-key rows and retains provenance', () => {
     expect(data.foods).toHaveLength(6);
     expect(data.categories).toHaveLength(3);
-    expect(data.dataset).toEqual({ ...metadata, version: 'fictional-fixture-1.0.0' });
+    expect(data.dataset).toMatchObject({ ...metadata, version: 'fictional-fixture-1.0.0', skipped_orphan_rows: { cooking_tips: 0, cooking_methods: 0 } });
     expect(data.foods[0].keywords).toEqual(['butter', 'spread']);
   });
   it.each(['single-key arrays', 'flat objects', 'mixed rows'])('accepts %s in every sheet', (shape) => {
@@ -109,6 +129,14 @@ describe('FoodKeeper import', () => {
     expect(data.foods[2].cooking.tips[0]).toMatchObject({ min_temperature_f: 145, rest_time: 3, rest_time_unit: 'minutes' });
     expect(data.foods[2].cooking.methods[1].cooking_temperature_f).toBe('See package instructions');
   });
+  it('reports skipped orphan cooking rows without attaching them to another food', () => {
+    const input = structuredClone(sample);
+    input.sheets.find((sheet) => sheet.name === 'CookingTips').data.push([{ ID: 98 }, { Product_ID: 122 }, { Tips: 'First unmatched tip' }], [{ ID: 99 }, { Product_ID: 124 }, { Tips: 'Second unmatched tip' }]);
+    input.sheets.find((sheet) => sheet.name === 'CookingMethods').data.push([{ ID: 99 }, { Product_ID: 124 }, { Cooking_Method: 'Orphan test method' }]);
+    const result = normalize(input, metadata);
+    expect(result.dataset.skipped_orphan_rows).toEqual({ cooking_tips: 2, cooking_methods: 1 });
+    expect(result.foods).toEqual(data.foods);
+  });
   it.each([
     { Pantry_Min: -1 }, { Pantry_Max: '10000001' }, { Pantry_Min: 3, Pantry_Max: 2 },
   ])('rejects invalid numeric source ranges: %j', (values) => {
@@ -136,7 +164,7 @@ describe('FoodKeeper import', () => {
       expect(result.foods.map((f) => f.id)).toEqual([1, 2, 3, 4, 5, 6]);
       expect(JSON.parse(await readFile(output, 'utf8'))).toEqual(result);
       const official = await importFile(input.pathname, output, { retrieved: '2026-12-11' });
-      expect(official.dataset).toMatchObject({ source: 'USDA FSIS FoodKeeper', license: 'CC0-1.0', url: 'https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json' });
+      expect(official.dataset).toMatchObject({ source: 'USDA FSIS FoodKeeper', license: 'NOASSERTION', url: 'https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json' });
     } finally { await rm(directory, { recursive: true, force: true }); }
   });
 });
@@ -163,15 +191,43 @@ describe('README examples', () => {
   it('selects available imported records rather than relying on fixture IDs or conditions', async () => {
     const { captureExamples, renderExamples } = await import('../scripts/capture-examples.mjs');
     const input = normalize(fixture({ ID: '42', Pantry_Metric: 'Package use-by date' }), {
-      ...metadata, source: 'USDA FSIS FoodKeeper', license: 'CC0-1.0',
+      ...metadata, source: 'USDA FSIS FoodKeeper', license: 'NOASSERTION',
     });
     const examples = await captureExamples(input);
     const storage = examples.find((example) => example.name === 'storage');
     expect(storage.path).toContain('food=42&place=pantry&condition=unopened');
-    expect(JSON.parse(storage.output).disclaimer).toBe('General guidance from USDA FoodKeeper. When in doubt, throw it out.');
+    expect(JSON.parse(storage.output).disclaimer).toBe('US guidance from USDA FoodKeeper. Follow your local food safety authority. When in doubt, throw it out.');
     const template = await readFile(new URL('../README.md', import.meta.url), 'utf8');
     const readme = renderExamples(template, examples, input);
     expect(readme).toContain('**Current data: imported USDA FSIS FoodKeeper.**');
     expect(readme).not.toContain('**Current data: fictional fixture.**');
+  });
+});
+
+describe('published examples', () => {
+  it('captures a real request for each documented route from fixture data alone', async () => {
+    const { captureExamples, captureReference } = await import('../scripts/capture-examples.mjs');
+    const { createOpenApi } = await import('../src/openapi.ts');
+    const { createApp } = await import('../src/app.ts');
+    const samples = await captureReference(data, await captureExamples(data));
+    const spec = createOpenApi(samples);
+    const app = createApp(data, () => new Date('2026-12-11T12:00:00Z'), spec);
+    const html = await (await app.request('/')).text();
+    expect(html).not.toContain('Run the example request to view the response.');
+    for (const [path, methods] of Object.entries(spec.paths)) {
+      const op = methods.get ?? methods.post;
+      const sample = samples[op.operationId];
+      expect(sample, path).toBeDefined();
+      expect(op['x-example-path']).toBe(sample.path);
+      expect(Object.values(op.responses[200].content)[0].example).toEqual(sample.output);
+      if (path.startsWith('/v1/') && path !== '/v1/health' && sample.output.disclaimer) {
+        expect(sample.output.disclaimer).toBe('Fictional test data. Do not use for food decisions.');
+      }
+    }
+    expect(samples.calendar.output).toContain('BEGIN:VEVENT');
+    expect(samples.ambiguous.output.error.candidates.length).toBeGreaterThan(1);
+    expect(samples[422].output.error.available.fridge).toContain('opened');
+    expect(samples[500].output.error.code).toBe('INTERNAL_ERROR');
+    expect(samples[429].output.error.code).toBe('RATE_LIMITED');
   });
 });

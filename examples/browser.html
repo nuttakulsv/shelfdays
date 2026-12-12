@@ -15,16 +15,16 @@
 </head>
 <body>
   <h1>ShelfDays browser example</h1>
-  <p>This uses plain fetch. Point it at your own deployment or local server. The repository starts with fictional data, which is not food guidance.</p>
+  <p>This uses plain fetch. Point it at your own deployment or local server. Check the source and date basis in the result.</p>
   <form id="question">
     <label for="base">API origin</label>
-    <input id="base" type="url" value="http://localhost:8787" required>
+    <input id="base" type="url" value="https://shelfdays.nuttakul-sv.workers.dev" required>
     <label for="food">Food ID or unique name</label>
     <input id="food" value="butter" required maxlength="160">
     <label for="place">Storage place</label>
     <select id="place"><option>fridge</option><option>pantry</option><option>freezer</option></select>
     <label for="condition">Date basis</label>
-    <select id="condition"><option value="opened">Opening</option><option value="unopened">Package date / preparation</option><option value="purchase">Purchase</option><option value="thawed">Thawing</option><option value="cooked">Cooking</option></select>
+    <select id="condition"><option value="opened">Opening</option><option value="unopened">Package date / preparation</option><option selected value="purchase">Purchase</option><option value="thawed">Thawing</option><option value="cooked">Cooking</option></select>
     <button id="submit">Ask ShelfDays</button>
   </form>
   <p id="answer" role="status" aria-live="polite">Enter a food and submit.</p>
@@ -43,10 +43,11 @@
           locale: navigator.language || 'en',
         });
         const response = await fetch(origin + '/v1/storage?' + query);
+        if (!response.headers.get('content-type')?.includes('application/json')) throw new Error('HTTP ' + response.status);
         const result = await response.json();
         document.getElementById('json').textContent = JSON.stringify(result, null, 2);
         document.getElementById('answer').textContent = response.ok
-          ? (result.source.notice ? result.source.notice + ' ' : '') + result.sentence
+          ? result.sentence + ' US guidance. ' + result.disclaimer
           : result.error.message;
       } catch (error) {
         document.getElementById('answer').textContent = 'Could not complete the request: ' + error.message;

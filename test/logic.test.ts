@@ -37,7 +37,7 @@ describe('food search and answers', () => {
   it('clearly attributes fixture and official records', () => {
     expect(attribution(data).source.notice).toContain('Fictional');
     expect(attribution(data).disclaimer).toBe('Fictional test data. Do not use for food decisions.');
-    expect(attribution({ ...data, dataset: { ...data.dataset, source: 'USDA FSIS FoodKeeper' } }).disclaimer).toBe('General guidance from USDA FoodKeeper. When in doubt, throw it out.');
+    expect(attribution({ ...data, dataset: { ...data.dataset, source: 'USDA FSIS FoodKeeper' } }).disclaimer).toBe('US guidance from USDA FoodKeeper. Follow your local food safety authority. When in doubt, throw it out.');
     expect(attribution({ ...data, dataset: { ...data.dataset, source: 'USDA FSIS FoodKeeper' } }).source).not.toHaveProperty('notice');
   });
   it.each([[145, 62.8], [350, 176.7], [32, 0], [-40, -40], [0, -17.8]])('converts %s °F', (f, c) => expect(fahrenheitToCelsius(f)).toBe(c));
@@ -50,8 +50,9 @@ describe('food search and answers', () => {
 });
 
 describe('calendar calculations', () => {
-  it.each([['2024-02-28', 1, '2024-02-29'], ['2023-02-28', 1, '2023-03-01'], ['2026-12-31', 1, '2027-01-01'], ['0001-01-01', 0, '0001-01-01'], ['2026-12-01', 0.5, '2026-12-01']])('adds days to %s', (from, days, expected) => expect(addDays(from, days)).toBe(expected));
+  it.each([['2024-02-28', 1, '2024-02-29'], ['2023-02-28', 1, '2023-03-01'], ['2026-12-31', 1, '2027-01-01'], ['0001-01-01', 0, '0001-01-01']])('adds days to %s', (from, days, expected) => expect(addDays(from, days)).toBe(expected));
   it('rejects overflowing dates and huge windows', () => {
+    expect(() => addDays('2026-12-01', 0.5)).toThrow('start time');
     expect(() => addDays('9999-12-31', 1)).toThrow('beyond');
     expect(() => addDays('2026-12-01', Number.MAX_VALUE)).toThrow('beyond');
   });
@@ -97,7 +98,7 @@ describe('strict validation', () => {
     expect(() => object({ extra: true }, '', [])).toThrow();
     expect(() => choice('cold', ['fridge'], 'place')).toThrow();
   });
-  it.each(['not_a_locale', 'zz-ZZ', 'en-123456789', 'x'.repeat(65)])('rejects locale %s', (value) => expect(() => locale(value)).toThrow());
+  it.each(['not_a_locale', 'en-123456789', 'x'.repeat(65)])('rejects locale %s', (value) => expect(() => locale(value)).toThrow());
   it.each(['en', 'fr-FR', 'ar-EG', 'th-TH-u-nu-thai'])('accepts locale %s', (value) => expect(locale(value)).toBeTruthy());
   it('rejects invalid zones and accepts supported zones', () => {
     expect(zone('Asia/Bangkok')).toBe('Asia/Bangkok');

@@ -1,11 +1,13 @@
 {
   "name": "shelfdays",
-  "version": "1.0.0",
+  "version": "1.4.0",
   "private": true,
   "type": "module",
   "license": "MIT",
   "scripts": {
     "dev": "npx wrangler@4 dev",
+    "predeploy": "node scripts/check-release.mjs",
+    "bench": "node scripts/bench.mjs",
     "deploy": "npx wrangler@4 deploy",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

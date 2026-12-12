@@ -105,9 +105,11 @@ export function normalize(input, metadata) {
   if (!foods.length) throw new Error('The Product sheet is empty.');
   unique(foods, 'product');
   const foodMap = new Map(foods.map((food) => [food.id, food]));
+  // The official file (v128) has cooking rows for product IDs 122 and 124, which are not in the Product sheet.
+  const skipped = { cooking_tips: 0, cooking_methods: 0 };
   for (const r of rows('CookingTips')) {
     const food = foodMap.get(id(r.productid, 'cooking tip product ID'));
-    if (!food) throw new Error('Cooking tip refers to an unknown product.');
+    if (!food) { skipped.cooking_tips++; continue; }
     food.cooking.tips.push({
       text: clean(r.tips), min_temperature_f: numeric(r.safeminimumtemperature),
       rest_time: numeric(r.resttime), rest_time_unit: clean(r.resttimemetric),
@@ -115,7 +117,7 @@ export function normalize(input, metadata) {
   }
   for (const r of rows('CookingMethods')) {
     const food = foodMap.get(id(r.productid, 'cooking method product ID'));
-    if (!food) throw new Error('Cooking method refers to an unknown product.');
+    if (!food) { skipped.cooking_methods++; continue; }
     food.cooking.methods.push({
       id: id(r.id, 'cooking method ID'), method: clean(r.cookingmethod),
       measure_from: scalar(r.measurefrom), measure_to: scalar(r.measureto), size_unit: clean(r.sizemetric),
@@ -124,7 +126,45 @@ export function normalize(input, metadata) {
     });
   }
   for (const food of foods) food.cooking.methods.sort((a, b) => a.id - b.id);
-  return { dataset: { ...metadata, version: clean(document.filename) }, categories, foods };
+  const current = rows('Version').find((r) => /^yes$/i.test(clean(r.currentversion)));
+  const windows = foods.flatMap((food) => Object.values(food.storage).flatMap(Object.values));
+  const byCategory = categories.map(({ id, name, subcategory }) => ({
+    id, name, subcategory, with_guidance: 0, without_guidance: 0,
+  }));
+  const counts = new Map(byCategory.map(entry => [entry.id, entry]));
+  const groups = keys => Object.fromEntries(keys.map(k => [k, { with_guidance: 0, without_guidance: 0 }]));
+  const byPlace = groups(Object.keys(prefixes));
+  const byCondition = groups(Object.keys(variants));
+  let approximateOnly = 0;
+  for (const food of foods) {
+    const locations = Object.values(food.storage);
+    const guidance = locations.flatMap(Object.values);
+    counts.get(food.category.id)[guidance.length ? 'with_guidance' : 'without_guidance']++;
+    for (const [place, group] of Object.entries(byPlace)) {
+      group[food.storage[place] ? 'with_guidance' : 'without_guidance']++;
+    }
+    for (const [condition, group] of Object.entries(byCondition)) {
+      group[locations.some(location => location[condition]) ? 'with_guidance' : 'without_guidance']++;
+    }
+    // Count distinct products. Text-only warnings are guidance but are never durations.
+    const durations = guidance.filter(w => w.min_days !== null || w.max_days !== null);
+    if (durations.length && durations.every(w => /^(months?|years?)$/i.test(w.unit))) approximateOnly++;
+  }
+  const coverage = {
+    by_category: byCategory, by_place: byPlace, by_condition: byCondition, approximate_only: approximateOnly,
+    foods_with_min_temperature: foods.filter((food) => food.cooking.tips.some((tip) => tip.min_temperature_f !== null)).length,
+    foods_without_cooking_data: foods.filter((food) => !food.cooking.tips.length && !food.cooking.methods.length).length,
+    hourly_windows: windows.filter((w) => /^hours?$/i.test(w.unit)).length,
+    windows_without_metric: windows.filter((w) => w.unit === null).length,
+    windows_by_condition: Object.fromEntries(Object.entries(variants).map(([name, [, , basis]]) =>
+      [name, windows.filter((w) => w.basis === basis).length])),
+  };
+  const dataset = {
+    ...metadata, version: clean(document.filename), source_version: clean(current?.dataversionnumber),
+    source_modified_at: clean(current?.modifieddate), imported_at: metadata.retrieved,
+    jurisdiction: 'US', license_url: null, last_reviewed_at: null, coverage, skipped_orphan_rows: skipped,
+  };
+  return { dataset, categories, foods };
 }
 
 export async function importFile(inputPath, outputPath, { fixture = false, retrieved = new Date().toISOString().slice(0, 10) } = {}) {
@@ -132,7 +172,7 @@ export async function importFile(inputPath, outputPath, { fixture = false, retri
   const result = normalize(JSON.parse(bytes.toString('utf8')), {
     source: fixture ? 'fixture' : 'USDA FSIS FoodKeeper',
     url: fixture ? null : 'https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json',
-    license: fixture ? 'MIT' : 'CC0-1.0', retrieved,
+    license: fixture ? 'MIT' : 'NOASSERTION', retrieved,
     sha256: createHash('sha256').update(bytes).digest('hex'),
   });
   await mkdir(dirname(outputPath), { recursive: true });

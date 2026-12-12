@@ -2,11 +2,11 @@
 
 The API returns JSON, so `IMPORTDATA` cannot directly turn it into rows. Use a small Apps Script custom function instead. You do not need a package or API key.
 
-The bundled data is fictional. Import official FoodKeeper data and deploy your worker before using it for real food decisions. A cell result is general storage guidance, not a guarantee of safety.
+Check the dataset source before using a custom deployment. A cell result is general storage guidance, not a guarantee of safety.
 
 1. Open a spreadsheet and choose **Extensions → Apps Script**.
 2. Paste the code below. Set `BASE_URL` to your deployed ShelfDays origin, without a trailing slash.
-3. Save the script. In the spreadsheet, enter `=SHELFDAYS("butter", "fridge", "opened", "2026-12-01")`.
+3. Save the script. In the spreadsheet, enter `=SHELFDAYS("butter", "fridge", "purchase", "2026-12-01")`.
 4. The function returns a header row and an answer row. Leave the neighboring cells empty. Use semicolons in formulas if your spreadsheet locale requires them.
 
 ```javascript
@@ -15,17 +15,17 @@ The bundled data is fictional. Import official FoodKeeper data and deploy your w
  * @customfunction
  */
 function SHELFDAYS(food, place, condition, from) {
-  const BASE_URL = 'https://shelfdays.nuttakulsv.workers.dev';
+  const BASE_URL = 'https://shelfdays.nuttakul-sv.workers.dev';
   const start = from instanceof Date
     ? Utilities.formatDate(from, Session.getScriptTimeZone(), 'yyyy-MM-dd')
     : String(from);
   const values = {
     food: String(food),
     place: String(place),
-    condition: condition ? String(condition) : 'unopened',
     from: start,
     tz: Session.getScriptTimeZone()
   };
+  if (condition) values.condition = String(condition);
   const query = Object.keys(values).map(function (key) {
     return encodeURIComponent(key) + '=' + encodeURIComponent(values[key]);
   }).join('&');
@@ -40,7 +40,7 @@ function SHELFDAYS(food, place, condition, from) {
     ['Food', 'Guidance', 'Earliest', 'Latest', 'Days remaining', 'Status', 'Source note'],
     [data.food.name, data.sentence, data.earliest || '', data.latest || '',
       data.days_remaining === null ? '' : data.days_remaining,
-      data.status, data.source.notice || data.source.name]
+      data.status, data.source.name + ' · US · ' + data.disclaimer]
   ];
 }
 ```
@@ -51,4 +51,4 @@ Search `/v1/foods?q=butter` in your browser first if a name is ambiguous. Use th
 
 Sheets may cache custom function results. They are not guaranteed to refresh each day. For automatic daily refresh, build a separate scheduled script that writes results to cells, or use an explicit `today` parameter in an adapted function. Avoid one API call for every row in a large sheet; `/v1/pantry` accepts up to 100 items per request.
 
-Values used by the function are sent to your API deployment through Google's request service. ShelfDays does not store them. Google and the hosting provider apply their own infrastructure policies.
+Values used by the function are sent to your API deployment through Google's request service. The application does not write them to a database or logs. Avoid sensitive data in request URLs. Google and the hosting provider apply their own infrastructure policies.

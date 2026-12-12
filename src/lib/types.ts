@@ -44,6 +44,11 @@ export interface Food {
   storage: Partial<Record<Place, Partial<Record<Condition, StorageWindow>>>>;
   cooking: { tips: CookingTip[]; methods: CookingMethod[] };
 }
+export interface CoverageCount {
+  with_guidance: number;
+  without_guidance: number;
+}
+
 export interface Dataset {
   dataset: {
     source: string;
@@ -52,6 +57,24 @@ export interface Dataset {
     retrieved: string;
     sha256: string;
     version: string | null;
+    source_version?: string | null;
+    source_modified_at?: string | null;
+    imported_at?: string;
+    jurisdiction?: string;
+    license_url?: string | null;
+    last_reviewed_at?: string | null;
+    coverage?: {
+      by_category: (Category & CoverageCount)[];
+      by_place: Record<Place, CoverageCount>;
+      by_condition: Record<Condition, CoverageCount>;
+      approximate_only: number;
+      foods_with_min_temperature: number;
+      foods_without_cooking_data: number;
+      hourly_windows: number;
+      windows_without_metric: number;
+      windows_by_condition: Record<Condition, number>;
+    };
+    skipped_orphan_rows?: { cooking_tips: number; cooking_methods: number };
   };
   categories: Category[];
   foods: Food[];
