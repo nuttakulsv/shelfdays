@@ -1,5 +1,5 @@
 import { readFile } from 'node:fs/promises';
-import { resolve } from 'node:path';
+import { resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalize } from './import-foodkeeper.mjs';
 
@@ -20,7 +20,7 @@ function fields(before, after, path = '') {
   if (before && after && typeof before === 'object' && typeof after === 'object'
       && Array.isArray(before) === Array.isArray(after)) {
     const keys = new Set([...Object.keys(before), ...Object.keys(after)]);
-    return [...keys].sort().flatMap(key => {
+    return [...keys].sort((a, b) => a.localeCompare(b, "en")).flatMap(key => {
       const field = path ? path + '.' + key : key;
       return fields(Object.hasOwn(before, key) ? before[key] : undefined,
         Object.hasOwn(after, key) ? after[key] : undefined, field);
@@ -52,7 +52,11 @@ export function diffDataset(oldData, newData) {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try {
     if (process.argv.length !== 4) throw new Error('Usage: node scripts/diff-dataset.mjs <old.json> <new.json>');
-    const read = async path => JSON.parse(await readFile(path, 'utf8'));
+    const read = async path => {
+      const full = resolve(path);
+      if (!full.startsWith(process.cwd() + sep)) throw new Error('Dataset files must be inside the current folder.');
+      return JSON.parse(await readFile(full, 'utf8'));
+    };
     const result = diffDataset(await read(process.argv[2]), await read(process.argv[3]));
     console.log(JSON.stringify(result, null, 2));
   } catch (error) {
