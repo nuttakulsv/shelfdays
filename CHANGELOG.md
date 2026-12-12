@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Docs
+
+- Illustrate the butter use-by request and the whole chicken search in the README, with French and Japanese dates from ShelfDays.
+
 ## 1.4.0 — 2026-12-12
 
 ### Added

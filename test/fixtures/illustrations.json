@@ -1,0 +1,53 @@
+{
+  "butter": {
+    "url": "https://shelfdays.nuttakul-sv.workers.dev/v1/use-by?food=butter&place=fridge&from=2026-12-01&today=2026-12-11&locale=fr-FR&date_style=long",
+    "sentence": "From purchase, Butter keeps 1–2 months in the fridge.",
+    "fields": {
+      "condition": "purchase",
+      "date_precision": "approximate",
+      "latest": "2027-01-30",
+      "latest_formatted": "30 janvier 2027",
+      "days_remaining": 50,
+      "status": "fresh"
+    },
+    "celsius": [
+      "-18 °C",
+      "4 °C"
+    ]
+  },
+  "places": {
+    "url": "https://shelfdays.nuttakul-sv.workers.dev/v1/places?temp_unit=F",
+    "fahrenheit": [
+      "0 °F",
+      "40 °F"
+    ]
+  },
+  "search": {
+    "url": "https://shelfdays.nuttakul-sv.workers.dev/v1/foods?q=chikcen&limit=1",
+    "total": 13,
+    "food": {
+      "id": 113,
+      "name": "Chicken",
+      "subtitle": "whole",
+      "category": {
+        "id": 15,
+        "name": "Poultry",
+        "subcategory": "Fresh"
+      },
+      "places": [
+        "fridge",
+        "freezer"
+      ]
+    }
+  },
+  "chicken": {
+    "url": "https://shelfdays.nuttakul-sv.workers.dev/v1/use-by?food=113&place=fridge&condition=purchase&from=2026-12-10&today=2026-12-11&locale=ja-JP&date_style=long",
+    "sentence": "From purchase, Chicken keeps 1–2 days in the fridge.",
+    "from": "2026-12-10",
+    "today": "2026-12-11",
+    "latest": "2026-12-12",
+    "latest_formatted": "2026年12月12日",
+    "status": "use_soon"
+  },
+  "disclaimer": "US guidance from USDA FoodKeeper. Follow your local food safety authority. When in doubt, throw it out."
+}

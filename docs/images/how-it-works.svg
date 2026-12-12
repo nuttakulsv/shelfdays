@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 560" width="1280" height="560" role="img" aria-labelledby="title desc"
+  font-family='-apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Thai", "Noto Sans JP", Arial, sans-serif' fill="#103449">
+  <title id="title">How ShelfDays turns a search into a storage estimate</title>
+  <desc id="desc">Search for “chikcen” and choose whole chicken, ID 113. Select the fridge and count from purchase on 2026-12-10. As of 2026-12-11 the status is use_soon. The last date in the guidance window is 2026年12月12日 in Japanese. Follow your local food safety authority.</desc>
+  <defs>
+    <linearGradient id="glass" x2="1" y2="1">
+      <stop stop-color="#d1f6f7"/>
+      <stop offset="1" stop-color="#86c7df"/>
+    </linearGradient>
+    <linearGradient id="chicken" x2=".3" y2="1">
+      <stop stop-color="#ffdfba"/>
+      <stop offset="1" stop-color="#eea080"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="560" rx="32" fill="#eff8f7"/>
+  <g id="heading">
+    <rect x="48" y="32" width="48" height="48" rx="14" fill="#0e7490"/>
+    <path d="M59 62h26M62 69h20" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M71 58q-2-13 14-16-1 15-14 16" fill="white"/>
+    <path d="M69 58q-10 0-10-10 10 0 10 10" fill="#98f0dc"/>
+    <text x="112" y="70" font-size="40" font-weight="700" letter-spacing="-1">From a typo to a use-by estimate</text>
+    <text x="1232" y="66" text-anchor="end" font-size="28" font-weight="700" fill="#0e6780">ShelfDays</text>
+  </g>
+
+  <g id="sequence">
+    <g stroke="#88bac2" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M211 136h226l-8-8m8 8-8 8"/>
+      <path d="M519 136h226l-8-8m8 8-8 8"/>
+      <path d="M827 136h226l-8-8m8 8-8 8"/>
+    </g>
+    <g fill="#0e7490">
+      <circle cx="178" cy="136" r="22"/>
+      <circle cx="486" cy="136" r="22"/>
+      <circle cx="794" cy="136" r="22"/>
+      <circle cx="1102" cy="136" r="22"/>
+    </g>
+    <g fill="#fff" font-size="25" font-weight="700" text-anchor="middle">
+      <text x="178" y="145">1</text>
+      <text x="486" y="145">2</text>
+      <text x="794" y="145">3</text>
+      <text x="1102" y="145">4</text>
+    </g>
+  </g>
+
+  <g id="search">
+    <circle cx="178" cy="240" r="65" fill="#d2efec"/>
+    <g transform="rotate(-8 179 243)">
+      <rect x="95" y="218" width="151" height="61" rx="16" fill="#98c9d0"/>
+      <rect x="95" y="212" width="151" height="61" rx="16" fill="#fff" stroke="#176981" stroke-width="3"/>
+      <path d="M116 253h23m9 0h34" stroke="#98c9d0" stroke-width="6" stroke-linecap="round"/>
+      <path d="M116 233h51m9 0h10" stroke="#388c9b" stroke-width="6" stroke-linecap="round"/>
+    </g>
+    <g id="magnifier">
+      <path d="M237 242l27 30" stroke="#17475d" stroke-width="18" stroke-linecap="round"/>
+      <path d="M243 247l21 24" stroke="#0e7490" stroke-width="17" stroke-linecap="round"/>
+      <path d="M247 247l18 20" stroke="#56bac0" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="216" cy="218" r="34" fill="#fff" stroke="#17475d" stroke-width="5"/>
+      <circle cx="216" cy="218" r="28" fill="url(#glass)"/>
+      <path d="M196 217q1-16 18-19m7 0 2 1" stroke="#fff" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M209 223l19-17m-11 23 8-7" stroke="#e7feff" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="178" y="339" font-size="26" font-weight="700">Search with a typo</text>
+      <text x="178" y="377" font-size="25" fill="#0b637b" font-family='ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace'>chikcen</text>
+      <text x="178" y="408" font-size="21" fill="#36576a">13 results</text>
+    </g>
+  </g>
+
+  <g id="pick">
+    <circle cx="486" cy="240" r="65" fill="#d2efec"/>
+    <g id="package" transform="rotate(7 486 240)">
+      <rect x="401" y="191" width="170" height="104" rx="22" fill="#92c5ca"/>
+      <rect x="401" y="185" width="170" height="104" rx="22" fill="#fff" stroke="#235d70" stroke-width="3"/>
+      <rect x="410" y="194" width="152" height="86" rx="16" fill="#dcebef" stroke="#aecfd5" stroke-width="2"/>
+      <path d="M432 202q18-12 36 5l30 1q25-8 34 10 5 11-14 18l-70-4q-35-10-16-30" fill="#e59878" stroke="#b86c56" stroke-width="2"/>
+      <path d="M419 235c-2-25 32-40 66-30 29 9 35 38 13 56-25 22-78 10-79-26z" fill="url(#chicken)" stroke="#ba6c52" stroke-width="2.5"/>
+      <path d="M430 232q7-19 29-19" fill="none" stroke="#fff0d4" stroke-width="6" stroke-linecap="round"/>
+      <path d="M451 247q16 14 35 2c15-9 22 5 10 13-23 16-45 3-45-15z" fill="#f7c29f" stroke="#c4785a" stroke-width="2"/>
+      <path d="M476 212q16-10 29 1l30 13q13-3 13 8t-15 6l-33-3q-24 11-31-6-4-11 7-19z" fill="url(#chicken)" stroke="#b86c56" stroke-width="2"/>
+      <path d="M478 222q3-9 17-6" stroke="#fff1d4" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <rect x="506" y="240" width="50" height="34" rx="4" fill="#fffef6" stroke="#a8bfc6" stroke-width="1.5"/>
+      <path d="M512 247h33" stroke="#0e7490" stroke-width="4"/>
+      <path d="M513 254v14m6-14v14m4-14v14m7-14v14m8-14v14m3-14v14m7-14v14" stroke="#25495d" stroke-width="2"/>
+    </g>
+    <circle cx="562" cy="206" r="22" fill="#0e7490" stroke="#eff8f7" stroke-width="4"/>
+    <path d="M553 206l6 6 12-13" stroke="white" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <g text-anchor="middle">
+      <text x="486" y="339" font-size="26" font-weight="700">Pick the food</text>
+      <text x="486" y="377" font-size="24" fill="#0b637b">Chicken (whole)</text>
+      <text x="486" y="408" font-size="21" fill="#36576a">ID 113</text>
+    </g>
+  </g>
+
+  <g id="storage">
+    <circle cx="794" cy="240" r="65" fill="#d2efec"/>
+    <ellipse cx="794" cy="299" rx="81" ry="6" fill="#c6e4e4"/>
+    <rect x="727" y="288" width="69" height="11" rx="4" fill="#17475d"/>
+    <rect x="716" y="177" width="84" height="116" rx="13" fill="#155a70"/>
+    <rect x="725" y="177" width="84" height="116" rx="12" fill="#32a3ad" stroke="#17647a" stroke-width="3"/>
+    <path d="M726 218h83" stroke="#155a70" stroke-width="4"/>
+    <path d="M732 193q0-9 9-9h50" fill="none" stroke="#8ddcd8" stroke-width="4" stroke-linecap="round"/>
+    <path d="M738 197v11m0 22v23" stroke="#faffff" stroke-width="6" stroke-linecap="round"/>
+    <path d="M777 191v17m-8-13 16 9m-16 0 16-9" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <g id="receipt" transform="rotate(10 828 256)">
+      <path d="M791 209h75v86l-9-5-10 5-9-5-10 5-9-5-9 5-10-5-9 5z" fill="#fffcf0" stroke="#205568" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M805 225h47" stroke="#0e7490" stroke-width="5" stroke-linecap="round"/>
+      <path d="M805 239h19m16 0h12m-47 11h27m8 0h12m-47 12h15m20 0h12" stroke="#89aab3" stroke-width="3.5" stroke-linecap="round"/>
+      <path d="M805 276h47" stroke="#0e7490" stroke-width="3" stroke-dasharray="4 4"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="794" y="339" font-size="26" font-weight="700">Set place and start</text>
+      <text x="794" y="377" font-size="24" fill="#0b637b">Fridge · from purchase</text>
+      <text x="794" y="408" font-size="21" fill="#36576a">2026-12-10</text>
+    </g>
+  </g>
+
+  <g id="estimate">
+    <circle cx="1102" cy="240" r="65" fill="#d2efec"/>
+    <g id="calendar">
+      <rect x="1039" y="199" width="126" height="98" rx="13" fill="#94c4c9"/>
+      <rect x="1039" y="192" width="126" height="98" rx="13" fill="#fff" stroke="#17647a" stroke-width="3"/>
+      <path d="M1039 224v-19q0-13 13-13h100q13 0 13 13v19z" fill="#0e7490"/>
+      <path d="M1066 184v21m72-21v21" stroke="#17475d" stroke-width="8" stroke-linecap="round"/>
+      <path d="M1065 184v17m72-17v17" stroke="#a2dce1" stroke-width="3" stroke-linecap="round"/>
+      <text x="1102" y="275" font-size="52" font-weight="700" text-anchor="middle">12</text>
+      <circle cx="1161" cy="274" r="24" fill="#ffe7a5" stroke="#b76c13" stroke-width="3"/>
+      <path d="M1161 259v15l10 5" fill="none" stroke="#704000" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="1161" cy="274" r="3" fill="#704000"/>
+    </g>
+    <g text-anchor="middle">
+      <text x="1102" y="339" font-size="26" font-weight="700">Check the date</text>
+      <text x="1102" y="377" font-size="24" fill="#0b637b" xml:lang="ja">2026年12月12日</text>
+      <rect x="1031" y="386" width="142" height="33" rx="16" fill="#ffe5a0"/>
+      <text x="1102" y="409" font-size="21" font-weight="600" fill="#6c3905" font-family='ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace'>use_soon</text>
+    </g>
+  </g>
+
+  <g id="answer">
+    <rect x="40" y="438" width="1200" height="63" rx="16" fill="#102f42"/>
+    <text x="64" y="478" font-size="25" fill="#fff" font-weight="600">From purchase, Chicken keeps <tspan fill="#85e9d7" font-weight="700">1–2 days</tspan> in the fridge.</text>
+    <text x="1214" y="478" font-size="22" fill="#e4f2ff" text-anchor="end">As of 2026-12-11</text>
+  </g>
+  <g id="guidance">
+    <circle cx="62" cy="530" r="13" fill="#0e7490"/>
+    <path d="M62 529v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="62" cy="523" r="2" fill="#fff"/>
+    <text x="89" y="537" font-size="19" fill="#244c5e">US guidance from USDA FoodKeeper. Follow your local food safety authority. <tspan font-weight="700">When in doubt, throw it out.</tspan></text>
+  </g>
+</svg>

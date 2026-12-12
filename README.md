@@ -7,6 +7,8 @@ Type a food and see how long it keeps in the pantry, fridge or freezer — and u
 [![CI](https://github.com/nuttakulsv/shelfdays/actions/workflows/ci.yml/badge.svg)](https://github.com/nuttakulsv/shelfdays/actions/workflows/ci.yml)
 [![MIT license](https://img.shields.io/badge/license-MIT-0e7490)](LICENSE)
 
+![ShelfDays shows fridge and freezer temperatures and a GET request for butter. The fridge estimate is 1–2 months from purchase, through 30 janvier 2027 in this example.](docs/images/hero.svg)
+
 [Why](#why) · [Quick start](#quick-start) · [Endpoints](#endpoint-reference) · [Parameters](#parameters) · [Pantry](#pantry-batch) · [Errors](#errors) · [Limits](#limits--fair-use) · [Privacy](#privacy) · [Data](#data) · [Run locally](#run-locally) · [Deploy](#deploy) · [Versioning policy](#versioning-and-deprecation)
 
 Base URL
@@ -47,6 +49,8 @@ Import into Postman or Insomnia from [/openapi.json](https://shelfdays.nuttakul-
 **US guidance** · Follow your local food safety authority. When in doubt, throw it out. [USDA FoodKeeper](https://www.fsis.usda.gov/shared/data/EN/foodkeeper.json) is the source of the storage records.
 
 ### Example responses
+
+![Search for “chikcen”, choose whole chicken (ID 113), and count from purchase on 2026-12-10 in the fridge. The result shows 2026年12月12日 and use_soon.](docs/images/how-it-works.svg)
 
 These responses come from the bundled dataset. Check `source` and `disclaimer` before using them. A fixture label means fictional test data.
 

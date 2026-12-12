@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-labelledby="title desc"
+  font-family='-apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Thai", "Noto Sans JP", Arial, sans-serif' fill="#103449">
+  <title id="title">ShelfDays — how long will butter keep?</title>
+  <desc id="desc">From purchase, Butter keeps 1–2 months in the fridge. A fridge and freezer show the recommended temperatures in Celsius and Fahrenheit. The GET request returns an approximate latest date of 30 janvier 2027 and status fresh. US guidance from USDA FoodKeeper. When in doubt, throw it out.</desc>
+  <defs>
+    <linearGradient id="enamel" x2="1" y2="1">
+      <stop stop-color="#39b5bb"/>
+      <stop offset="1" stop-color="#0e7490"/>
+    </linearGradient>
+    <linearGradient id="interior" x2="0" y2="1">
+      <stop stop-color="#a5dbe6"/>
+      <stop offset=".45" stop-color="#def5f5"/>
+      <stop offset="1" stop-color="#f5fffb"/>
+    </linearGradient>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#ffdf66"/>
+      <stop offset="1" stop-color="#ffbd39"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="640" rx="32" fill="#eff8f7"/>
+  <g id="wordmark">
+    <rect x="48" y="40" width="60" height="60" rx="17" fill="#0e7490"/>
+    <path d="M62 77h32M66 86h24" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+    <path d="M77 72C74 57 84 54 94 53c-1 13-6 19-17 19" fill="#fff"/>
+    <path d="M74 72c-9 0-12-5-12-12 8 0 12 4 12 12" fill="#98f0dc"/>
+    <text x="125" y="90" font-size="58" font-weight="750" letter-spacing="-2">ShelfDays</text>
+    <text x="48" y="136" font-size="25" fill="#36576a">Food storage times and use-by estimates.</text>
+  </g>
+
+  <g id="kitchen">
+    <path d="M49 425a151 151 0 0 1 302-183c69 31 72 127 24 183Z" fill="#d8f1ee"/>
+    <ellipse cx="232" cy="456" rx="202" ry="13" fill="#c4e3e2"/>
+    <path d="M35 450h509" stroke="#92c6c7" stroke-width="3" stroke-linecap="round"/>
+    <g id="appliance">
+      <path d="M119 431h31v14q0 5-5 5h-21q-5 0-5-5zm196 0h31v14q0 5-5 5h-21q-5 0-5-5z" fill="#17465b"/>
+      <rect x="91" y="164" width="252" height="275" rx="24" fill="#155a70"/>
+      <rect x="108" y="164" width="254" height="275" rx="24" fill="url(#enamel)" stroke="#156a80" stroke-width="3"/>
+      <path d="M114 193q0-23 22-23h200" fill="none" stroke="#83dcd8" stroke-width="4" stroke-linecap="round"/>
+      <rect x="123" y="179" width="224" height="76" rx="13" fill="#145a75"/>
+      <rect x="126" y="185" width="218" height="67" rx="10" fill="url(#interior)"/>
+      <path d="M133 189h204l-15 11H148z" fill="#93ccd7"/>
+      <rect x="123" y="266" width="224" height="158" rx="12" fill="#155971"/>
+      <rect x="126" y="272" width="218" height="149" rx="9" fill="url(#interior)"/>
+      <path d="M130 274h210l-17 13H147z" fill="#94cfda"/>
+      <path d="M204 278h62l-7 6h-48z" fill="#fffbce"/>
+      <path d="M128 279l16 13v114l-16 10zm214 0-16 13v114l16 10z" fill="#86c6d3" opacity=".55"/>
+    </g>
+
+    <g id="freezer">
+      <path d="M154 204h62l6 6v34h-68z" fill="#417cba"/>
+      <path d="M154 204h56v40h-56z" fill="#599edd"/>
+      <path d="M154 204h56l8-5h-55z" fill="#b1dff8"/>
+      <path d="M153 231l12-12 10 9 13-15 22 20v11h-57z" fill="#e1f7ff"/>
+      <path d="M153 237q14-10 28-3t29-3v13h-57z" fill="#9bceef"/>
+      <circle cx="171" cy="213" r="4" fill="#fff"/>
+      <g transform="rotate(13 291 224)">
+        <rect x="274" y="200" width="38" height="38" rx="7" fill="#f49667"/>
+        <path d="M277 209h33m-33 19h33" stroke="#ffddb1" stroke-width="5"/>
+      </g>
+      <path d="M229 228h95l-5 16h-86z" fill="#67abc8"/>
+      <rect x="226" y="221" width="101" height="10" rx="4" fill="#faffff" stroke="#88c6d7" stroke-width="2"/>
+      <path d="M239 234h72" stroke="#b1e1ed" stroke-width="3" stroke-linecap="round"/>
+      <path d="M129 244h212" stroke="#f9ffff" stroke-width="5"/>
+    </g>
+
+    <g id="fridge">
+      <g id="milk">
+        <path d="M148 309l9-12v-5h29v6l6 11v49h-44z" fill="#fffdf0"/>
+        <path d="M179 309l7-11 6 11v49h-13z" fill="#9dc9d9"/>
+        <path d="M148 309l9-12h29l-7 12z" fill="#7aa9cf"/>
+        <path d="M157 292h29v5h-29zm-9 51q8-8 15-3t16-1v19h-31z" fill="#3888bc"/>
+        <path d="M164 315q-14 17 0 18 14-1 0-18" fill="#58a6d4"/>
+      </g>
+      <g id="butter">
+        <ellipse cx="263" cy="356" rx="67" ry="5" fill="#92c1c4"/>
+        <path d="M200 345h126l-9 12H210z" fill="#76abb8"/>
+        <rect x="198" y="344" width="130" height="7" rx="3" fill="white"/>
+        <path d="M208 315l16-12h88l-15 12z" fill="#ffef98" stroke="#d79027" stroke-width="2" stroke-linejoin="round"/>
+        <path d="M297 315l15-12v30l-15 12z" fill="#ed9e29" stroke="#d79027" stroke-width="2" stroke-linejoin="round"/>
+        <rect x="208" y="315" width="89" height="30" rx="2" fill="url(#gold)" stroke="#d79027" stroke-width="2"/>
+        <path d="M298 318l12 6-12 17zm-89 1 8 11-8 12z" fill="#ffe89a"/>
+        <text x="253" y="337" font-size="20" font-weight="700" fill="#543712" text-anchor="middle">Butter</text>
+        <path d="M214 303l-6-7m20 2v-6m85 4 6-6" stroke="#b16808" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <rect x="127" y="358" width="216" height="7" rx="3" fill="#6caab9"/>
+      <path d="M128 358h214" stroke="white" stroke-width="3"/>
+      <g id="produce">
+        <path d="M205 400q-45-45-48-20-20-3-8 18z" fill="#448866"/>
+        <path d="M180 407q-37-23-13-28 3-21 19-6 17-4 17 15l-5 20z" fill="#7eb75b"/>
+        <path d="M177 380l8 20m-14-12 10 4 7-9" stroke="#cce299" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <circle cx="226" cy="393" r="18" fill="#f7ac38"/>
+        <circle cx="259" cy="397" r="20" fill="#ee7954"/>
+        <path d="M237 386q-13 1-14-9 11 0 14 9m20-3-9-3 8-1 3-8 2 8 10 1-8 4z" fill="#437b4a"/>
+        <path d="M276 406q-4-11 8-18l28-15q15-6 16 9l-13 23z" fill="#508e57"/>
+        <path d="M129 390h212v20q0 9-9 9H138q-9 0-9-9z" fill="#a2dce2" fill-opacity=".82"/>
+        <path d="M129 390h212" stroke="#fbffff" stroke-width="4"/>
+        <rect x="203" y="396" width="64" height="6" rx="3" fill="#538a97"/>
+        <path d="M140 410h187" stroke="#e9fffe" stroke-width="3" stroke-linecap="round"/>
+      </g>
+    </g>
+
+    <g id="pantry-jars">
+      <rect x="54" y="363" width="53" height="86" rx="12" fill="#fafffc" stroke="#518a95" stroke-width="3"/>
+      <path d="M60 385q10-5 20 0t21 0v50q0 8-8 8H68q-8 0-8-8z" fill="#f1c27b"/>
+      <path d="M65 395l5 4m14-5 6-2m-17 20 6-3m-14 19 4 4m19-9 3 6" stroke="#fff2c5" stroke-width="5" stroke-linecap="round"/>
+      <rect x="55" y="356" width="51" height="14" rx="4" fill="#b46b3c"/>
+      <path d="M60 360h41" stroke="#ecae76" stroke-width="3" stroke-linecap="round"/>
+      <rect x="88" y="399" width="47" height="50" rx="10" fill="#fff5db" stroke="#518a95" stroke-width="3"/>
+      <rect x="92" y="410" width="39" height="35" rx="7" fill="#dc6348"/>
+      <rect x="88" y="395" width="47" height="11" rx="4" fill="#164e62"/>
+      <rect x="97" y="418" width="29" height="17" rx="4" fill="#fff1bd"/>
+      <path d="M105 430q1-9 13-9-1 10-13 9" fill="#5a8e54"/>
+    </g>
+
+    <g id="temperature-labels">
+      <path d="M354 218h32m-32 110h32" stroke="#0e7490" stroke-width="3"/>
+      <circle cx="354" cy="218" r="5" fill="#fff" stroke="#0e7490" stroke-width="2"/>
+      <circle cx="354" cy="328" r="5" fill="#fff" stroke="#0e7490" stroke-width="2"/>
+      <rect x="386" y="176" width="188" height="87" rx="16" fill="#fff" stroke="#acd5d9" stroke-width="2"/>
+      <rect x="386" y="286" width="188" height="87" rx="16" fill="#fff" stroke="#acd5d9" stroke-width="2"/>
+      <g font-weight="600" font-size="19" fill="#0e6780">
+        <text x="404" y="208">Freezer</text>
+        <text x="404" y="318">Fridge</text>
+      </g>
+      <g font-size="23" font-weight="700">
+        <text x="404" y="241">-18 °C / 0 °F</text>
+        <text x="404" y="351">4 °C / 40 °F</text>
+      </g>
+      <path d="M541 189v21m-9-16 18 11m-18 0 18-11m-13-1 4 3 4-3m-8 13 4-3 4 3" stroke="#0e7490" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M538 312v-10a3 3 0 0 1 6 0v10a6 6 0 1 1-6 0z" stroke="#0e7490" stroke-width="2.5" fill="none"/>
+      <circle cx="541" cy="317" r="3" fill="#0e7490"/>
+      <text x="392" y="404" font-size="18" fill="#36576a">At or below</text>
+      <text x="392" y="427" font-size="18" fill="#36576a">these temperatures</text>
+    </g>
+  </g>
+
+  <g id="answer" font-size="30" font-weight="600" text-anchor="middle">
+    <text x="305" y="507">From purchase, Butter keeps</text>
+    <text x="305" y="546"><tspan fill="#0b6b80" font-weight="750">1–2 months</tspan> in the fridge.</text>
+  </g>
+
+  <g id="api-card">
+    <rect x="608" y="40" width="632" height="514" rx="24" fill="#102f42"/>
+    <rect x="640" y="68" width="74" height="34" rx="9" fill="#85e9d7"/>
+    <text x="677" y="92" text-anchor="middle" font-size="20" font-weight="750">GET</text>
+    <text x="731" y="92" font-size="22" font-weight="600" fill="#fff">Request</text>
+    <g id="request-url" font-size="20" font-family='ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' fill="#fff">
+      <text x="640" y="137">https://shelfdays.nuttakul-sv.workers.dev</text>
+      <text x="640" y="165"><tspan fill="#85e9d7">/v1/use-by</tspan>?food=butter&amp;place=fridge</text>
+      <text x="640" y="193">&amp;from=2026-12-01&amp;today=2026-12-11</text>
+      <text x="640" y="221">&amp;locale=fr-FR&amp;date_style=long</text>
+    </g>
+    <path d="M640 249h568" stroke="#3b6171" stroke-width="2"/>
+    <path d="M652 272v21m-9-9 9 9 9-9" stroke="#85e9d7" stroke-linecap="round" stroke-linejoin="round" stroke-width="3" fill="none"/>
+    <text x="678" y="291" font-size="22" font-weight="600" fill="#fff">Response <tspan fill="#b8d5df" font-size="19" font-weight="400">· selected fields</tspan></text>
+    <g id="response-json" font-size="20" font-family='ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace' fill="#e4f2ff">
+      <text x="640" y="325">{</text>
+      <text x="664" y="353"><tspan fill="#85e9d7">"condition"</tspan>: "purchase",</text>
+      <text x="664" y="381"><tspan fill="#85e9d7">"date_precision"</tspan>: "approximate",</text>
+      <text x="664" y="409"><tspan fill="#85e9d7">"latest"</tspan>: "2027-01-30",</text>
+      <text x="664" y="437"><tspan fill="#85e9d7">"latest_formatted"</tspan>: "30 janvier 2027",</text>
+      <text x="664" y="465"><tspan fill="#85e9d7">"days_remaining"</tspan>: <tspan fill="#ffda78">50</tspan>,</text>
+      <text x="664" y="493"><tspan fill="#85e9d7">"status"</tspan>: "fresh"</text>
+      <text x="640" y="521">}</text>
+    </g>
+  </g>
+
+  <g id="guidance">
+    <path d="M48 578h1184" stroke="#bad9da" stroke-width="2"/>
+    <circle cx="62" cy="608" r="13" fill="#0e7490"/>
+    <path d="M62 607v8" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="62" cy="601" r="2" fill="#fff"/>
+    <text x="89" y="615" font-size="19" fill="#244c5e">US guidance from USDA FoodKeeper. Follow your local food safety authority. <tspan font-weight="700">When in doubt, throw it out.</tspan></text>
+  </g>
+</svg>
