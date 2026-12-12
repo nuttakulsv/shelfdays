@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ShelfDays browser example</title>
+  <style>
+    :root { color-scheme: light dark; }
+    body { max-width: 760px; margin: 32px auto; padding: 16px; font: 16px/1.6 system-ui, sans-serif; }
+    label { display: block; margin-top: 12px; }
+    input, select, button { font: inherit; padding: 8px; width: 100%; box-sizing: border-box; }
+    button { margin-top: 16px; cursor: pointer; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <h1>ShelfDays browser example</h1>
+  <p>This uses plain fetch. Point it at your own deployment or local server. The repository starts with fictional data, which is not food guidance.</p>
+  <form id="question">
+    <label for="base">API origin</label>
+    <input id="base" type="url" value="http://localhost:8787" required>
+    <label for="food">Food ID or unique name</label>
+    <input id="food" value="butter" required maxlength="160">
+    <label for="place">Storage place</label>
+    <select id="place"><option>fridge</option><option>pantry</option><option>freezer</option></select>
+    <label for="condition">Date basis</label>
+    <select id="condition"><option value="opened">Opening</option><option value="unopened">Package date / preparation</option><option value="purchase">Purchase</option><option value="thawed">Thawing</option><option value="cooked">Cooking</option></select>
+    <button id="submit">Ask ShelfDays</button>
+  </form>
+  <p id="answer" role="status" aria-live="polite">Enter a food and submit.</p>
+  <pre id="json" tabindex="0"></pre>
+  <script>
+    document.getElementById('question').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const button = document.getElementById('submit');
+      button.disabled = true;
+      try {
+        const origin = new URL(document.getElementById('base').value).origin;
+        const query = new URLSearchParams({
+          food: document.getElementById('food').value,
+          place: document.getElementById('place').value,
+          condition: document.getElementById('condition').value,
+          locale: navigator.language || 'en',
+        });
+        const response = await fetch(origin + '/v1/storage?' + query);
+        const result = await response.json();
+        document.getElementById('json').textContent = JSON.stringify(result, null, 2);
+        document.getElementById('answer').textContent = response.ok
+          ? (result.source.notice ? result.source.notice + ' ' : '') + result.sentence
+          : result.error.message;
+      } catch (error) {
+        document.getElementById('answer').textContent = 'Could not complete the request: ' + error.message;
+      } finally { button.disabled = false; }
+    });
+  </script>
+</body>
+</html>
