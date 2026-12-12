@@ -1,0 +1,388 @@
+{
+  "fileName": "fictional-fixture-1.0.0",
+  "sheets": [
+    {
+      "name": "Category",
+      "data": [
+        [
+          {
+            "ID": 1
+          },
+          {
+            "Category_Name": "Test Dairy"
+          },
+          {
+            "Subcategory_Name": null
+          }
+        ],
+        [
+          {
+            "ID": 2
+          },
+          {
+            "Category_Name": "Test Produce"
+          },
+          {
+            "Subcategory_Name": "Fictional fruit"
+          }
+        ],
+        [
+          {
+            "ID": 3
+          },
+          {
+            "Category_Name": "Test Prepared Foods"
+          },
+          {
+            "Subcategory_Name": null
+          }
+        ]
+      ]
+    },
+    {
+      "name": "Product",
+      "data": [
+        [
+          {
+            "ID": 1
+          },
+          {
+            "Category_ID": 1
+          },
+          {
+            "Name": "Test Butter"
+          },
+          {
+            "Name_subtitle": "Fictional salted spread"
+          },
+          {
+            "Keywords": "butter; spread"
+          },
+          {
+            "Refrigerate_Min": 3
+          },
+          {
+            "Refrigerate_Max": 5
+          },
+          {
+            "Refrigerate_Metric": "Days"
+          },
+          {
+            "Refrigerate_tips": "Fictional tip for tests only."
+          },
+          {
+            "DOP_Refrigerate_Min": 1
+          },
+          {
+            "DOP_Refrigerate_Max": 2
+          },
+          {
+            "DOP_Refrigerate_Metric": "Months"
+          },
+          {
+            "Refrigerate_After_Opening_Min": 1
+          },
+          {
+            "Refrigerate_After_Opening_Max": 2
+          },
+          {
+            "Refrigerate_After_Opening_Metric": "Months"
+          },
+          {
+            "Freeze_Min": 6
+          },
+          {
+            "Freeze_Max": 9
+          },
+          {
+            "Freeze_Metric": "Months"
+          },
+          {
+            "Freeze_Tips": "Fictional freezer tip."
+          }
+        ],
+        [
+          {
+            "ID": 2
+          },
+          {
+            "Category_ID": 2
+          },
+          {
+            "Name": "Test Berries"
+          },
+          {
+            "Name_subtitle": "Fictional café fruit"
+          },
+          {
+            "Keywords": "berry; berries; café"
+          },
+          {
+            "Pantry_Metric": "When Ripe"
+          },
+          {
+            "Pantry_tips": "Fictional ripening note."
+          },
+          {
+            "Refrigerate_Min": 2
+          },
+          {
+            "Refrigerate_Max": 4
+          },
+          {
+            "Refrigerate_Metric": "Days"
+          },
+          {
+            "Freeze_Metric": "Not Recommended"
+          }
+        ],
+        [
+          {
+            "ID": 3
+          },
+          {
+            "Category_ID": 3
+          },
+          {
+            "Name": "Test Chicken"
+          },
+          {
+            "Name_subtitle": "Fictional prepared item"
+          },
+          {
+            "Keywords": "chicken; poultry"
+          },
+          {
+            "Refrigerate_Min": 1
+          },
+          {
+            "Refrigerate_Max": 2
+          },
+          {
+            "Refrigerate_Metric": "Days"
+          },
+          {
+            "Refrigerate_After_Cooking_Min": 3
+          },
+          {
+            "Refrigerate_After_Cooking_Max": 4
+          },
+          {
+            "Refrigerate_After_Cooking_Metric": "Days"
+          },
+          {
+            "Refrigerate_After_Thawing_Min": 1
+          },
+          {
+            "Refrigerate_After_Thawing_Max": 2
+          },
+          {
+            "Refrigerate_After_Thawing_Metric": "Days"
+          },
+          {
+            "Freeze_Min": 2
+          },
+          {
+            "Freeze_Max": 3
+          },
+          {
+            "Freeze_Metric": "Weeks"
+          }
+        ],
+        [
+          {
+            "ID": 4
+          },
+          {
+            "Category_ID": 1
+          },
+          {
+            "Name": "Test Eggs"
+          },
+          {
+            "Name_subtitle": null
+          },
+          {
+            "Keywords": "egg; eggs"
+          },
+          {
+            "DOP_Refrigerate_Min": 1
+          },
+          {
+            "DOP_Refrigerate_Max": 2
+          },
+          {
+            "DOP_Refrigerate_Metric": "Weeks"
+          },
+          {
+            "Pantry_Metric": "Package use-by date"
+          }
+        ],
+        [
+          {
+            "ID": 5
+          },
+          {
+            "Category_ID": 3
+          },
+          {
+            "Name": "Test Soup"
+          },
+          {
+            "Name_subtitle": "Fictional zero-hour item"
+          },
+          {
+            "Keywords": "soup; broth"
+          },
+          {
+            "Refrigerate_Min": 0
+          },
+          {
+            "Refrigerate_Max": 12
+          },
+          {
+            "Refrigerate_Metric": "Hours"
+          },
+          {
+            "Freeze_Min": 1
+          },
+          {
+            "Freeze_Max": 1
+          },
+          {
+            "Freeze_Metric": "Years"
+          }
+        ],
+        [
+          {
+            "ID": 6
+          },
+          {
+            "Category_ID": 2
+          },
+          {
+            "Name": "Test Berry Jam"
+          },
+          {
+            "Name_subtitle": "Fictional preserve"
+          },
+          {
+            "Keywords": "berries; preserve"
+          },
+          {
+            "Pantry_Min": 1
+          },
+          {
+            "Pantry_Max": 2
+          },
+          {
+            "Pantry_Metric": "Years"
+          },
+          {
+            "Refrigerate_After_Opening_Min": 1
+          },
+          {
+            "Refrigerate_After_Opening_Max": 3
+          },
+          {
+            "Refrigerate_After_Opening_Metric": "Days"
+          },
+          {
+            "Freeze_Min": null
+          },
+          {
+            "Freeze_Max": 3
+          },
+          {
+            "Freeze_Metric": "Months"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "CookingTips",
+      "data": [
+        [
+          {
+            "ID": 1
+          },
+          {
+            "Product_ID": 3
+          },
+          {
+            "Tips": "Fictional cooking text. Do not use as food guidance."
+          },
+          {
+            "Safe_Minimum_Temperature": 145
+          },
+          {
+            "Rest_Time": 3
+          },
+          {
+            "Rest_Time_metric": "minutes"
+          }
+        ]
+      ]
+    },
+    {
+      "name": "CookingMethods",
+      "data": [
+        [
+          {
+            "ID": 1
+          },
+          {
+            "Product_ID": 3
+          },
+          {
+            "Cooking_Method": "Fictional roast"
+          },
+          {
+            "Measure_from": 1
+          },
+          {
+            "Measure_to": 2
+          },
+          {
+            "Size_metric": "lb"
+          },
+          {
+            "Cooking_Temperature": 350
+          },
+          {
+            "Timing_from": 20
+          },
+          {
+            "Timing_to": 30
+          },
+          {
+            "Timing_metric": "minutes"
+          },
+          {
+            "Timing_per": "item"
+          }
+        ],
+        [
+          {
+            "ID": 2
+          },
+          {
+            "Product_ID": 3
+          },
+          {
+            "Cooking_Method": "Fictional variable heat"
+          },
+          {
+            "Cooking_Temperature": "See package instructions"
+          },
+          {
+            "Timing_from": null
+          },
+          {
+            "Timing_to": null
+          }
+        ]
+      ]
+    }
+  ]
+}
